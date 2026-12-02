@@ -239,14 +239,14 @@ NA
 | **Corrélations avec variables autorises** | Oui | Audit Spearman : corrélations détectées entre sensibles et features autorisées ; variables proxies identifiées |
 | **Audit des disparités de sous-groupes (DIR)** | Partiel | ✅ Handicap et sexe auditées via `audit_pair_fairness()` ; ❌ Âge et région/zone à auditer |
 | **Représentativité par classe cible** | Partiel | Données : 2 973 ménages ; **déséquilibre majeur** : niveau 4 (65.7%) vs niveau 1 (7.5%) |
-| **Mitigation du déséquilibre de classe** | Partiel | Stratification train/test en place ; ❌ SMOTE ou class_weight non appliqués |
+| **Mitigation du déséquilibre de classe** | Partiel | Stratification train/test en place ; ✅ class_weight  ❌ SMOTE non appliqué |
 | **Comparaison avec/sans attributs sensibles** | Oui | Modèles entraînés avec et sans colonnes sensibles ; écarts de fairness mesurés (DIR) |
 | **Conformité RGPD (Art. 9-10)** | Partiel | Variables sensibles détectées et documentées ; ❌ AIPD/DPIA à formaliser ; ❌ Politique d'effacement non définie |
 | **Conformité AI Act (Système à haut risque)** | Partiel | ✅ Transparence des données et métriques de fairness ; ❌ Registre de traitements à compléter ; ❌ Plan d'audit continu non défini |
 
 ### Recommandations prioritaires :
 
-1. **Équilibrer les classes** : Implémenter SMOTE ou `class_weight='balanced'` pour éviter biais vers niveau 4
+1. **Équilibrer les classes** : Implémenter SMOTE pour éviter biais vers niveau 4
 2. **Auditer variables manquantes** : Ajouter audits pour âge (par tranche) et région
 3. **Formaliser AIPD/DPIA** : Documentation juridique requise pour RGPD/AI Act
 4. **Établir métriques macros** : Passer de accuracy à F1-macro et rappel-macro pour classes minoritaires
